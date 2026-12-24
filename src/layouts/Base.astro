@@ -1,0 +1,46 @@
+---
+import { Font } from 'astro:assets';
+import ThemeSwitch from '../components/ThemeSwitch.astro';
+import '../styles/global.css';
+import { SITE } from '../lib/posts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+}
+const { title, type = 'website' } = Astro.props;
+const description = Astro.props.description || SITE.description;
+const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+    <Font cssVariable="--font-serif" preload />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {title && <header class="site"><a href="/">{SITE.name}</a></header>}
+    <main id="main"><slot /></main>
+    <footer class="footer">
+      <ThemeSwitch />
+      <span>Design based on <a href="https://github.com/Tortoiz-Themes/mizar-astro">Mizar</a></span>
+    </footer>
+  </body>
+</html>
