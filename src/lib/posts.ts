@@ -5,6 +5,7 @@ export const SITE = {
   line: 'Notes on the web and what I’m learning',
   description: 'Notes on the web, browsers and whatever I’m learning.',
   github: 'https://github.com/sara-jv',
+  linkedin: 'https://www.linkedin.com/in/sara-j-vega/',
 };
 
 /** Newest first. Drafts show with `npm run dev` and are left out of the published site. */
